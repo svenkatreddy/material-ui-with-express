@@ -13,10 +13,15 @@ function Index() {
 
   return (
     <div style={{ textAlign: 'center', paddingTop: 160 }}>
-      <Dialog open={open} onClose={() => setOpen(false)}>
-        <DialogTitle>Super Secret Password</DialogTitle>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        aria-labelledby="password-dialog-title"
+        aria-describedby="password-dialog-description"
+      >
+        <DialogTitle id="password-dialog-title">Super Secret Password</DialogTitle>
         <DialogContent>
-          <DialogContentText>1-2-3-4-5</DialogContentText>
+          <DialogContentText id="password-dialog-description">1-2-3-4-5</DialogContentText>
         </DialogContent>
         <DialogActions>
           <Button color="primary" onClick={() => setOpen(false)}>

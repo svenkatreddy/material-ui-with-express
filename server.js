@@ -20,7 +20,11 @@ app.use(express.static(path.join(__dirname, 'dist')));
 
 // Send the app shell for client side routes so deep links work.
 app.use((req, res, next) => {
-  if (req.method !== 'GET' || req.path.startsWith('/api')) {
+  const isApiPath = req.path === '/api' || req.path.startsWith('/api/');
+  // A path with a file extension is a missing asset, not a client
+  // route, so it should 404 instead of getting the app shell.
+  const looksLikeFile = path.extname(req.path) !== '';
+  if ((req.method !== 'GET' && req.method !== 'HEAD') || isApiPath || looksLikeFile) {
     next();
     return;
   }
